@@ -55,10 +55,13 @@ Open the URL Next prints, then sign in at `/login`.
 
 ## 4. Deploy (Vercel)
 
-1. Import the GitHub repo.
-2. Add the same env vars.
-3. Deploy.
-4. Confirm Supabase Auth site URL / redirect allowlist includes your Vercel domain.
+1. Import the GitHub repo (or connect the existing project).
+2. **Settings → Environment Variables** — add for Production (and Preview if you use it):
+   - `NEXT_PUBLIC_SUPABASE_URL`
+   - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+3. Redeploy after saving env vars (Deployments → … → Redeploy).
+4. **Settings → Deployment Protection**: turn off protection for Production (or use a public production domain). Preview URLs like `*-yazanmuala.vercel.app` often require Vercel login when protection is on.
+5. In Supabase → **Authentication → URL Configuration**, set Site URL to your Vercel production URL and add it under Redirect URLs.
 
 ## Scripts
 
